@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Not Found</title>
+    <style>
+        /* CSS to match the style from the first image */
+        body {
+            /* Simulates the dark background from the image */
+            background-color: #121212; 
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden; /* Prevents scrollbars */
+            user-select: none; /* Disable text selection */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        /* Container for the image and text */
+        .error-content {
+            padding: 20px;
+            /* Relative positioning is often used for elements that contain absolutely positioned children */
+            position: relative;
+        }
+
+        /* Placeholder for the central character image (Soul movie) */
+        .soul-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            /* Placeholder for the image. In a real scenario, this would be a background image or an <img> tag. */
+            background-color: transparent; 
+            margin-bottom: -50px; /* Bring the text closer to the image */
+        }
+
+        /* Large 404 Error text */
+        h1 {
+            font-size: 4rem; 
+            color: #FF2626; /* Deep Red for the error */
+            margin: 0;
+            line-height: 1;
+        }
+
+        /* Oops! Page is Secured. text */
+        h2 {
+            font-size: 2rem; 
+            color: white;
+            margin: 20px 0;
+        }
+
+        /* You are Challenging the Developer... text */
+        p {
+            font-size: 1rem; 
+            color: #c7c7c7;
+            margin: 0;
+        }
+
+        /* Styling for the hidden m3u link text */
+        #hidden-data {
+            color: transparent; /* Make text invisible */
+            font-size: 0px; /* Make it take no space */
+            display: block;
+            position: absolute; /* Take it out of the normal flow */
+            z-index: -1; /* Place it behind everything */
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+    <div class="error-content">
+        <div class="soul-image">
+                    </div>
+
+        <h1>404 Error</h1>
+        <h2>Oops! Page is Secured.</h2>
+        <p>You are Challenging the Developer, My Friend 🙂<br>Better luck next time.</p>
+
+        <div id="hidden-data"></div>
+    </div>
+
+<script>
+    // --- 1. HEX ENCODED M3U LINK ---
+    // Command: The string "The hidden m3u file link is: https://example.com/secret_playlist.m3u"
+    // is encoded here in Hex to prevent reading it in 'View Source' without decoding.
+    var _0xhidden = [
+        '\\x54\\x68\\x65\\x20\\x68\\x69\\x64\\x64\\x65\\x6e\\x20\\x6d\\x33\\x75\\x20\\x66\\x69\\x6c\\x65\\x20',
+        '\\x6c\\x69\\x6e\\x6b\\x20\\x69\\x73\\x3a\\x20\\x68\\x74\\x74\\x70\\x73\\x3a\\x2f\\x2f\\x65\\x78\\x61',
+        '\\x6d\\x70\\x6c\\x65\\x2e\\x63\\x6f\\x6d\\x2f\\x73\\x65\\x63\\x72\\x65\\x74\\x5f\\x70\\x6c\\x61\\x79',
+        '\\x6c\\x69\\x73\\x74\\x2e\\x6d\\x33\\x75'
+    ];
+
+    // --- 2. DECODER & INJECTOR ---
+    // This executes the decoding once the page is fully loaded.
+    window.onload = function() {
+        var decodedContent = "";
+        for (var i = 0; i < _0xhidden.length; i++) {
+            decodedContent += _0xhidden[i];
+        }
+
+        // Inject the decoded (but invisible) text into the hidden div
+        document.getElementById("hidden-data").innerHTML = decodedContent;
+    };
+
+    // --- 3. VIEW SOURCE/DEV TOOLS BLOCKING (Similar to the second image's code) ---
+    // Disable keyboard shortcuts for developer tools and view source.
+    document.onkeydown = function(e) {
+        if (e.keyCode == 123) return false; // F12
+        if (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) return false; // Ctrl+Shift+I/J
+        if (e.ctrlKey && e.keyCode == 85) return false; // Ctrl+U (View Source)
+    }
+
+    // Command: Creates a loop that constantly pauses execution if the console is open (Debugger Trap).
+    (function() {
+        setInterval(function() {
+            // Using a constructor method to call the 'debugger' statement is a common obfuscation technique
+            (function() {}.constructor("debugger")());
+        }, 500);
+    })();
+
+</script>
+</body>
+</html>
